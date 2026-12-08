@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overview" class="md-skip">
+        <a href="#bill-of-materials" class="md-skip">
           Skip to content
         </a>
       
@@ -578,6 +578,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -606,6 +608,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -623,7 +627,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bill-of-materials" class="md-nav__link">
+  <a href="#bill-of-materials_1" class="md-nav__link">
     <span class="md-ellipsis">
       Bill of Materials
     </span>
@@ -867,6 +871,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -884,7 +890,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bill-of-materials" class="md-nav__link">
+  <a href="#bill-of-materials_1" class="md-nav__link">
     <span class="md-ellipsis">
       Bill of Materials
     </span>
@@ -924,11 +930,10 @@
   
 
 
-  <h1>Bill of Materials</h1>
-
+<h1 id="bill-of-materials">Bill of Materials</h1>
 <h2 id="overview">Overview</h2>
-<p>The Bill of Materials (BOM) provides a complete list of the electrical and electromechanical components required for the laundry-folding robot subsystem. The component quantities, values, and schematic reference designators are based on the BOM generated from the current KiCad schematic. All components are included regardless of whether they must be purchased or are already available in the Peralta 109 laboratory. Most electronic components and supporting hardware are available from Peralta 109; therefore, the primary components that must be purchased are the DFRobot FIT0492-A DC gearmotor and the MEAN WELL GST60A12-P1J 12 V power supply.</p>
-<h2 id="bill-of-materials">Bill of Materials</h2>
+<p>The Bill of Materials (BOM) lists every electrical and electromechanical component on my subsystem's final PCB, plus the off-board motor and power supply. Quantities, values, and reference designators match the final KiCad schematic and PCB. Every component is listed, including parts taken from the Peralta 109 lab inventory, which are shown with a unit cost of "On Hand." The parts bought specifically for this subsystem are summarized in <a href="#components-requiring-purchase">Components Requiring Purchase</a>.</p>
+<h2 id="bill-of-materials_1">Bill of Materials</h2>
 <table>
 <thead>
 <tr>
@@ -964,7 +969,18 @@
 <td style="text-align: left;">GST60A12-P1J</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF">Datasheet</a></td>
-<td style="text-align: left;">External Power Supply</td>
+<td style="text-align: left;">External (connects to J1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reflective IR Sensor</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">$4.61</td>
+<td style="text-align: center;">$4.61</td>
+<td style="text-align: left;">TT Electronics/Optek</td>
+<td style="text-align: left;">OPB732</td>
+<td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/tt-electronics-optek-technology/OPB732/1637069">DigiKey</a></td>
+<td style="text-align: left;">Datasheet on DigiKey page</td>
+<td style="text-align: left;">U3</td>
 </tr>
 <tr>
 <td style="text-align: left;">PIC18F57Q43 Curiosity Nano Development Board</td>
@@ -972,65 +988,65 @@
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Microchip Technology</td>
-<td style="text-align: left;">PIC18F57Q43 Curiosity Nano</td>
+<td style="text-align: left;">EV40C78A (PIC18F57Q43 Curiosity Nano)</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;"><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/PIC18F27-47-57Q43-Data-Sheet-40002147.pdf">Datasheet</a></td>
 <td style="text-align: left;">PIC18F57Q43_CuriosityNano_DS1</td>
 </tr>
 <tr>
-<td style="text-align: left;">Quad Operational Amplifier</td>
+<td style="text-align: left;">H-Bridge Motor Driver</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">On Hand</td>
+<td style="text-align: center;">$0.00</td>
+<td style="text-align: left;">Fairchild Semiconductor (onsemi)</td>
+<td style="text-align: left;">FAN8011N</td>
+<td style="text-align: left;">Peralta 109</td>
+<td style="text-align: left;">Lab-provided datasheet</td>
+<td style="text-align: left;">FAN8011N_DS2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quad Rail-to-Rail Operational Amplifier, 14-DIP</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Microchip Technology</td>
-<td style="text-align: left;">MCP6004</td>
-<td style="text-align: left;">Peralta 109</td>
+<td style="text-align: left;">MCP6004-I/P</td>
+<td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/microchip-technology/MCP6004-I-P/523060">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf">Datasheet</a></td>
 <td style="text-align: left;">U1</td>
 </tr>
 <tr>
-<td style="text-align: left;">5 V Linear Voltage Regulator</td>
+<td style="text-align: left;">5 V, 1.5 A Linear Voltage Regulator, TO-220</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">STMicroelectronics</td>
-<td style="text-align: left;">L7805</td>
-<td style="text-align: left;">Peralta 109</td>
+<td style="text-align: left;">L7805CV</td>
+<td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.st.com/resource/en/datasheet/l78.pdf">Datasheet</a></td>
 <td style="text-align: left;">U2</td>
-</tr>
-<tr>
-<td style="text-align: left;">FAN8011N Motor Driver</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Onsemi</td>
-<td style="text-align: left;">FAN8011N</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">FAN8011N_DS2</td>
-</tr>
-<tr>
-<td style="text-align: left;">NPN Phototransistor</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">Q_Photo_NPN</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">Q1</td>
 </tr>
 <tr>
 <td style="text-align: left;">DC Barrel Jack with Switch</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">Barrel_Jack_Switch</td>
+<td style="text-align: left;">CUI Devices</td>
+<td style="text-align: left;">PJ-102AH</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
 <td style="text-align: left;">J1</td>
+</tr>
+<tr>
+<td style="text-align: left;">PCB Fuse Holder</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">On Hand</td>
+<td style="text-align: center;">$0.00</td>
+<td style="text-align: left;">Keystone Electronics</td>
+<td style="text-align: left;">4628</td>
+<td style="text-align: left;">Peralta 109</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">F1 (holder)</td>
 </tr>
 <tr>
 <td style="text-align: left;">1 A Fuse</td>
@@ -1044,7 +1060,7 @@
 <td style="text-align: left;">F1</td>
 </tr>
 <tr>
-<td style="text-align: left;">8-Pin Connector</td>
+<td style="text-align: left;">8-Pin Header Connector, 2.54 mm</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
@@ -1055,40 +1071,18 @@
 <td style="text-align: left;">J2, J4</td>
 </tr>
 <tr>
-<td style="text-align: left;">5-Pin Connector</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">Conn_01x05</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">J3</td>
-</tr>
-<tr>
 <td style="text-align: left;">Red LED</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Generic</td>
-<td style="text-align: left;">RED LED</td>
+<td style="text-align: left;">Red LED</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
 <td style="text-align: left;">D1</td>
 </tr>
 <tr>
-<td style="text-align: left;">Indicator LED</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">LED</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">D2</td>
-</tr>
-<tr>
-<td style="text-align: left;">DPST Pushbutton/Switch</td>
+<td style="text-align: left;">Pushbutton Switch</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
@@ -1099,15 +1093,26 @@
 <td style="text-align: left;">SW2, SW3</td>
 </tr>
 <tr>
-<td style="text-align: left;">10 kΩ Potentiometer, 1/4 W</td>
+<td style="text-align: left;">10 kΩ Potentiometer</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Generic</td>
-<td style="text-align: left;">10 kΩ, 1/4 W</td>
+<td style="text-align: left;">10 kΩ</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
 <td style="text-align: left;">RV1</td>
+</tr>
+<tr>
+<td style="text-align: left;">220 kΩ Resistor, 1/4 W</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">On Hand</td>
+<td style="text-align: center;">$0.00</td>
+<td style="text-align: left;">Generic</td>
+<td style="text-align: left;">220 kΩ, 1/4 W</td>
+<td style="text-align: left;">Peralta 109</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">R4, R7</td>
 </tr>
 <tr>
 <td style="text-align: left;">100 kΩ Resistor, 1/4 W</td>
@@ -1132,15 +1137,15 @@
 <td style="text-align: left;">R2, R3</td>
 </tr>
 <tr>
-<td style="text-align: left;">220 kΩ Resistor, 1/4 W</td>
-<td style="text-align: center;">2</td>
+<td style="text-align: left;">4 kΩ Resistor, 1/4 W</td>
+<td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Generic</td>
-<td style="text-align: left;">220 kΩ, 1/4 W</td>
+<td style="text-align: left;">4 kΩ, 1/4 W</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
-<td style="text-align: left;">R4, R7</td>
+<td style="text-align: left;">R9</td>
 </tr>
 <tr>
 <td style="text-align: left;">1 kΩ Resistor, 1/4 W</td>
@@ -1154,17 +1159,6 @@
 <td style="text-align: left;">R5, R6, R10</td>
 </tr>
 <tr>
-<td style="text-align: left;">4 kΩ Resistor, 1/4 W</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">4 kΩ, 1/4 W</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">R9</td>
-</tr>
-<tr>
 <td style="text-align: left;">220 Ω Resistor, 1/4 W</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">On Hand</td>
@@ -1174,6 +1168,17 @@
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
 <td style="text-align: left;">R11</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.33 µF Capacitor, 25 V</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">On Hand</td>
+<td style="text-align: center;">$0.00</td>
+<td style="text-align: left;">Generic</td>
+<td style="text-align: left;">0.33 µF, 25 V</td>
+<td style="text-align: left;">Peralta 109</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">C4</td>
 </tr>
 <tr>
 <td style="text-align: left;">0.1 µF Capacitor, 25 V</td>
@@ -1188,52 +1193,41 @@
 </tr>
 <tr>
 <td style="text-align: left;">0.1 µF Capacitor, 10 V</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Generic</td>
 <td style="text-align: left;">0.1 µF, 10 V</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
-<td style="text-align: left;">C3</td>
-</tr>
-<tr>
-<td style="text-align: left;">0.33 µF Capacitor, 25 V</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">0.33 µF, 25 V</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">C4</td>
-</tr>
-<tr>
-<td style="text-align: left;">0.1 µF Capacitor, 10 V</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">On Hand</td>
-<td style="text-align: center;">$0.00</td>
-<td style="text-align: left;">Generic</td>
-<td style="text-align: left;">0.1 µF, 10 V</td>
-<td style="text-align: left;">Peralta 109</td>
-<td style="text-align: left;">N/A</td>
-<td style="text-align: left;">C5</td>
+<td style="text-align: left;">C3, C5</td>
 </tr>
 <tr>
 <td style="text-align: left;">PCB Test Point</td>
-<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
 <td style="text-align: center;">On Hand</td>
 <td style="text-align: center;">$0.00</td>
 <td style="text-align: left;">Generic</td>
-<td style="text-align: left;">TestPoint</td>
+<td style="text-align: left;">TestPoint, THT 2.0 mm</td>
 <td style="text-align: left;">Peralta 109</td>
 <td style="text-align: left;">N/A</td>
-<td style="text-align: left;">TP1, TP2, TP3, TP4, TP5, TP6, TP7</td>
+<td style="text-align: left;">TP1, TP2, TP3, TP4, TP5, TP6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>$35.91</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
 </tr>
 </tbody>
 </table>
 <h2 id="components-requiring-purchase">Components Requiring Purchase</h2>
-<p>Most components required for the subsystem are available from the existing Peralta 109 inventory. The following components must be purchased for the subsystem:</p>
+<p>Most components came from the Peralta 109 lab inventory. The following components were purchased for the subsystem:</p>
 <table>
 <thead>
 <tr>
@@ -1266,16 +1260,26 @@
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712">DigiKey</a></td>
 </tr>
 <tr>
+<td style="text-align: left;">Reflective IR Sensor</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">$4.61</td>
+<td style="text-align: center;">$4.61</td>
+<td style="text-align: left;">TT Electronics/Optek</td>
+<td style="text-align: left;">OPB732</td>
+<td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/tt-electronics-optek-technology/OPB732/1637069">DigiKey</a></td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Total Purchase Cost</strong></td>
-<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><strong>3</strong></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><strong>$31.30</strong></td>
+<td style="text-align: center;"><strong>$35.91</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 </tbody>
 </table>
+<p>The total purchase cost of <strong>$35.91</strong> is within the team's $60 per-subsystem budget.</p>
 
 
 
