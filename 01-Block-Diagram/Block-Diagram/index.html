@@ -955,7 +955,7 @@
 <p>My subsystem detects a garment on the folding platform and drives one of the device's motor-operated folding panels. It is built around a Microchip PIC18F57Q43 Curiosity Nano, which reads the sensor, takes the user's start and stop inputs, runs the motor, and exchanges messages with my teammates' boards.</p>
 <p><strong>Power.</strong> An external MEAN WELL GST60A12-P1J adapter supplies 12 V at up to 5 A through a barrel jack with a 1 A fuse. The 12 V rail powers the FAN8011N H-bridge and the DFRobot FIT0492-A gearmotor. An STMicroelectronics L7805CV linear regulator steps 12 V down to 5 V for the logic side: the PIC, the MCP6004 op-amp, and the OPB732 IR sensor.</p>
 <p><strong>Sensing.</strong> The OPB732 reflective IR sensor detects when a garment is on the platform. Its phototransistor output is a small analog signal, so it is amplified and buffered by the MCP6004 op-amp before reaching ADC input RA0. The PIC compares the reading to a threshold, which can be adjusted for different fabrics.</p>
-<p><strong>Motor control.</strong> When a garment is detected and the user presses the Start button (RC4), the PIC sends PWM signals on RB0 (forward) and RB3 (reverse) to the FAN8011N H-bridge. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. PWM also limits the panel's speed. The Stop button (RC5) stops the motor at any time.</p>
+<p><strong>Motor control.</strong> When a garment is detected and the user presses the Start button (RC4), the PIC drives digital outputs RB0 and RB3 to the FAN8011N H-bridge. RB0 high runs the motor forward, RB3 high runs it in reverse, and both low stops it. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. The motor's 50 RPM gearbox keeps the panel's movement slow and controlled. The Stop button (RC5) stops the motor at any time.</p>
 <p><strong>Status and communication.</strong> A red LED on RF2 shows whether the system is folding or idle. RF0 (UART TX) and RF1 (UART RX) connect through Connector 1 and Connector 2 to the neighboring subsystems in the team's ring of boards. This lets the folding panels run one after another as a single sequence.</p>
 <h2 id="how-each-element-meets-product-requirements">How Each Element Meets Product Requirements</h2>
 <p>Requirement numbers refer to the team's <a href="https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/04-Product-Requirements/">Product Requirements</a> page.</p>
@@ -989,9 +989,9 @@
 <td style="text-align: left;"><strong>1.1</strong> drives the panel to fold the garment; <strong>2.4</strong> reverses the motor to reset the panel</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>PWM outputs (RB0, RB3)</strong></td>
-<td style="text-align: left;">Control the motor's direction and speed</td>
-<td style="text-align: left;"><strong>1.3</strong> smooth, controlled motion reduces mechanical stress over repeated cycles; <strong>2.3</strong> sets a fold speed that is fast but stays controlled</td>
+<td style="text-align: left;"><strong>Motor direction outputs (RB0, RB3)</strong></td>
+<td style="text-align: left;">Select forward, reverse, or stop at the H-bridge</td>
+<td style="text-align: left;"><strong>2.1</strong> start and stop the panel as part of the automatic sequence; <strong>2.4</strong> the reverse direction returns the panel to its start position</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DFRobot FIT0492-A Gearmotor</strong></td>
@@ -1035,7 +1035,7 @@
 <li><strong>H-bridge:</strong> changed from the Monolithic Power Systems MP6612 to the <strong>FAN8011N</strong>, which is available in the Peralta 109 lab inventory and matches the final schematic and PCB.</li>
 <li><strong>Motor:</strong> finalized as the <strong>DFRobot FIT0492-A</strong>. Its 50 RPM output gives more controlled panel movement than faster options, at a lower cost.</li>
 <li><strong>Communication:</strong> the connector lines were changed from single digital signals to <strong>UART TX/RX</strong> on RF0/RF1 so that all subsystems can share one message protocol.</li>
-<li><strong>Pin assignments:</strong> updated to match the final schematic: PWM on RB0/RB3, LED on RF2, and buttons on RC4/RC5.</li>
+<li><strong>Pin assignments:</strong> updated to match the final schematic: motor direction outputs on RB0/RB3, LED on RF2, and buttons on RC4/RC5.</li>
 <li>[Add any change you made because of teaching-team or design-review feedback.]</li>
 </ul>
 <h2 id="source-files">Source Files</h2>
