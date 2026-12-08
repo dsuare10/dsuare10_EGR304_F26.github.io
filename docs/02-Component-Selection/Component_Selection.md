@@ -4,6 +4,38 @@ title: Component Selection
 
 # Component Selection
 
+## Final Component Summary
+
+The table below lists the major components used in the final subsystem. Passive components, pushbuttons, LEDs, and connectors are listed in the [Bill of Materials](../03-BOM/BOM.md).
+
+| Function | Final Component | Manufacturer | Key Specifications | Why It Was Chosen |
+|:---|:---|:---|:---|:---|
+| Microcontroller | PIC18F57Q43 Curiosity Nano | Microchip Technology | 8-bit MCU, 12-bit ADC, PWM, UART, 5 V capable | Required course platform; has the ADC, PWM, and UART peripherals the subsystem needs |
+| DC Motor | FIT0492-A | DFRobot | 12 V, 50 RPM, 883 mN·m, ~2.19 A stall | Slow, controllable panel motion with enough torque to lift a garment |
+| H-Bridge Motor Driver | FAN8011N | Fairchild (onsemi) | Separate forward/reverse inputs, through-hole | Available in lab inventory; easy to hand-solder; bidirectional control |
+| Reflective IR Sensor | OPB732 | TT Electronics/Optek | 850 nm reflective, phototransistor output | Non-contact garment detection with the longest sensing range of the options |
+| Operational Amplifier | MCP6004-I/P | Microchip Technology | Quad, rail-to-rail, 1.8–6 V, 1 MHz | Conditions the IR signal for the ADC from the 5 V rail |
+| 5 V Linear Regulator | L7805CV | STMicroelectronics | 35 V max in, 5 V / 1.5 A out, TO-220 | Supplies the 5 V logic rail from 12 V with thermal and short-circuit protection |
+| 12 V Power Supply | GST60A12-P1J | MEAN WELL | 12 V, 5 A, 60 W AC/DC adapter | Matches the motor rail with current margin for motor startup and stall |
+
+## Microcontroller Pinout Table (PIC18F57Q43)
+
+Pin assignments match the final schematic and PCB.
+
+| PIC Pin | Curiosity Nano Pin | Peripheral (MCC) | Direction | Connected To | Purpose |
+|:---|:---:|:---|:---:|:---|:---|
+| RA0 | 43 | ADCC, channel ANA0 | Input (analog) | MCP6004 output (U1B) | Reads the conditioned IR sensor signal for garment detection |
+| RB0 | 46 | PWM [module #] | Output | FAN8011N FORWARD A | Drives the motor forward (fold) with speed control |
+| RB3 | 47 | PWM [module #] | Output | FAN8011N REVERSE A | Drives the motor in reverse (return to start) |
+| RC4 | 11 | GPIO | Input | Start pushbutton (SW3), 10 kΩ pull-down | Starts a folding cycle |
+| RC5 | 12 | GPIO | Input | Stop pushbutton (SW2), 10 kΩ pull-down | Stops the motor |
+| RF2 | 27 | GPIO | Output | Red LED (D1) through 1 kΩ resistor | Status indicator |
+| RF0 | 25 | UART3 TX (via PPS) | Output | Ribbon connector J2 | Sends messages to the next subsystem |
+| RF1 | 26 | UART3 RX (via PPS) | Input | Ribbon connector J2 | Receives messages from the previous subsystem |
+| GND | 15, 33, 42 | — | — | Board ground | Common ground for all subsystems |
+
+---
+
 This page compares the components considered for the laundry-folding robot. Each section compares several possible solutions based on electrical requirements, cost, performance, and compatibility with the overall system.
 
 ---
@@ -56,7 +88,7 @@ This page compares the components considered for the laundry-folding robot. Each
 * **Part:** DFRobot FIT0186
 * **Torque:** 1765 mN·m
 * **Price:** $16.50
-* **Product Link:** [DigiKey Product Page](https://www.digikey.com/en/products/detail/dfrobot/FIT0492-A/7087165?s=N4IgTCBcDaIGIEkAqAGALATjAWgIIgF0BfIA)
+* **Product Link:** [DigiKey Product Page](https://www.digikey.com/en/products/result?keywords=FIT0186)
 
 | Pros | Cons |
 | --- | --- |
@@ -65,9 +97,9 @@ This page compares the components considered for the laundry-folding robot. Each
 | Encoder feedback can improve repeatability with different clothing weights. | PWM or closed-loop control would likely be necessary for smooth movement. |
 | Rated torque of 1765 mN·m is substantially higher than either FIT0492 option. | Encoder feedback requires additional PIC inputs and more complicated firmware. |
 
-**Choice:** Option 3: DFRobot FIT0186
+**Choice:** Option 2: DFRobot FIT0492-A
 
-**Rationale:** The DFRobot FIT0186 was selected because it provides the highest rated torque of the three motor options at 1765 mN·m and includes a built-in incremental encoder. The encoder is particularly useful for the folding robot because the PIC can use the encoder feedback to determine how far the folding panel has rotated instead of relying only on timing. This should provide more repeatable 90–180° movements when different weights of clothing are placed on the panel. Although the FIT0186 is more expensive and operates at a higher speed than the other options, PWM and encoder feedback can be used to control its motion. Its combination of higher torque and position feedback makes it the best choice for accurately controlling the folding panels.
+**Rationale:** The FIT0492-A was originally ranked below the FIT0186, but it was chosen for the final design. Its 50 RPM output is about five times slower than the 251 RPM FIT0186, so the folding panel moves at a speed that is easy to control and safe for the user, and the PIC needs only a modest PWM duty cycle. Its 883 mN·m rated torque is enough to lift the hinged panel and a garment. Its 12 V rating matches the existing motor rail, and its approximately 2.19 A stall current is well within the 5 A capacity of the GST60A12-P1J supply. It also costs $4.60 less than the FIT0186. The trade-off is that it has no encoder, so the panel position is controlled by [timed PWM runs / limit switches — fill in what your code actually does]. A FIT0186 with encoder feedback is listed as a possible improvement on the Hardware V2.0 page.
 
 ---
 
@@ -236,7 +268,7 @@ This page compares the components considered for the laundry-folding robot. Each
 * **Load Voltage:** 4.5–37 V
 * **Part:** DRV8876PWPR
 * **Price:** $2.07
-* **Product Link:** [DigiKey Product Page](https://www.digikey.com/en/products/detail/monolithic-power-systems-inc/MP6612GF-P/24709807?s=N4IgTCBcDaILIAUBsSCMYDiAxAtAkAugL5A)
+* **Product Link:** [DigiKey Product Page](https://www.digikey.com/en/products/result?keywords=DRV8876PWPR)
 
 | Pros | Cons |
 | --- | --- |
@@ -265,9 +297,9 @@ This page compares the components considered for the laundry-folding robot. Each
 | Supports bidirectional motor operation. | Exposed thermal pad requires proper PCB layout. |
 | 8-pin package may simplify PCB routing. | Does not provide hinge-position feedback. |
 
-**Choice:** Option 2: DRV8876PWPR
+**Choice:** FAN8011N (final design; see note below). Originally selected: Option 2, DRV8876PWPR.
 
-**Rationale:** The DRV8876PWPR was selected because it provides a good balance between current capability, cost, and compatibility with the 12 V motor system. Its 3.5 A output capability provides sufficient current capacity for the approximately 2.19 A locked-rotor current of the FIT0492 motors considered during the design. It also supports PWM control, allowing the PIC to control motor speed and produce smoother folding movements. Unlike the less expensive TB67H450FNG,EL, the DRV8876PWPR is listed as an active component rather than "Not For New Designs." At $2.07, it provides the required bidirectional motor-control functionality without the additional cost of the 5 A MP6612GF-P.
+**Rationale:** The DRV8876PWPR was originally selected for its balance of current capability, cost, and active production status. In the final design it was replaced by the **FAN8011N**, a through-hole motor driver available in the Peralta 109 lab inventory. The FAN8011N has separate FORWARD and REVERSE inputs, so the PIC drives it with two PWM signals (RB0 forward, RB3 reverse) to run the folding panel in both directions and return it to the start position. Using a lab part removed a purchase, and the through-hole package is much easier to hand-solder than the DRV8876's exposed-pad HTSSOP, which lowered the risk during PCB assembly. Key ratings from the FAN8011N datasheet: motor supply voltage [__ V max], output current [__ A per channel], logic supply [__ V].
 
 ---
 
@@ -399,4 +431,3 @@ This page compares the components considered for the laundry-folding robot. Each
 **Choice:** Option 1: STMicroelectronics L7805CV
 
 **Rationale:** The L7805CV was selected because it provides the required fixed 5 V output from the robot's 12 V supply while offering up to 1.5 A of output current in an easy-to-use through-hole TO-220 package. Its 35 V maximum input rating provides substantial voltage margin above the planned 12 V input, and its over-temperature and short-circuit protection improve robustness. The MC7805CTG is slightly less expensive but provides only 1 A, while the UA7805CKCS provides similar 1.5 A capability at a higher unit price. The primary disadvantage of the L7805CV is heat dissipation because it is a linear regulator, so the final power budget must be used to determine the actual regulator dissipation and whether a heatsink is necessary. Within the assignment requirement to use a linear voltage regulator, the L7805CV provides the best combination of current capacity, cost, package type, and compatibility with the 12 V system.
-
