@@ -572,6 +572,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Component Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microcontroller-pinout-table-pic18f57q43" class="md-nav__link">
+    <span class="md-ellipsis">
+      Microcontroller Pinout Table (PIC18F57Q43)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dc-motor" class="md-nav__link">
     <span class="md-ellipsis">
       DC Motor
@@ -1106,6 +1124,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Component Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microcontroller-pinout-table-pic18f57q43" class="md-nav__link">
+    <span class="md-ellipsis">
+      Microcontroller Pinout Table (PIC18F57Q43)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dc-motor" class="md-nav__link">
     <span class="md-ellipsis">
       DC Motor
@@ -1381,6 +1417,159 @@
 
 
 <h1 id="component-selection">Component Selection</h1>
+<h2 id="final-component-summary">Final Component Summary</h2>
+<p>The table below lists the major components used in the final subsystem. Passive components, pushbuttons, LEDs, and connectors are listed in the <a href="../../03-BOM/BOM/">Bill of Materials</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Final Component</th>
+<th style="text-align: left;">Manufacturer</th>
+<th style="text-align: left;">Key Specifications</th>
+<th style="text-align: left;">Why It Was Chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Microcontroller</td>
+<td style="text-align: left;">PIC18F57Q43 Curiosity Nano</td>
+<td style="text-align: left;">Microchip Technology</td>
+<td style="text-align: left;">8-bit MCU, 12-bit ADC, PWM, UART, 5 V capable</td>
+<td style="text-align: left;">Required course platform; has the ADC, PWM, and UART peripherals the subsystem needs</td>
+</tr>
+<tr>
+<td style="text-align: left;">DC Motor</td>
+<td style="text-align: left;">FIT0492-A</td>
+<td style="text-align: left;">DFRobot</td>
+<td style="text-align: left;">12 V, 50 RPM, 883 mN·m, ~2.19 A stall</td>
+<td style="text-align: left;">Slow, controllable panel motion with enough torque to lift a garment</td>
+</tr>
+<tr>
+<td style="text-align: left;">H-Bridge Motor Driver</td>
+<td style="text-align: left;">FAN8011N</td>
+<td style="text-align: left;">Fairchild (onsemi)</td>
+<td style="text-align: left;">Separate forward/reverse inputs, through-hole</td>
+<td style="text-align: left;">Available in lab inventory; easy to hand-solder; bidirectional control</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reflective IR Sensor</td>
+<td style="text-align: left;">OPB732</td>
+<td style="text-align: left;">TT Electronics/Optek</td>
+<td style="text-align: left;">850 nm reflective, phototransistor output</td>
+<td style="text-align: left;">Non-contact garment detection with the longest sensing range of the options</td>
+</tr>
+<tr>
+<td style="text-align: left;">Operational Amplifier</td>
+<td style="text-align: left;">MCP6004-I/P</td>
+<td style="text-align: left;">Microchip Technology</td>
+<td style="text-align: left;">Quad, rail-to-rail, 1.8–6 V, 1 MHz</td>
+<td style="text-align: left;">Conditions the IR signal for the ADC from the 5 V rail</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 V Linear Regulator</td>
+<td style="text-align: left;">L7805CV</td>
+<td style="text-align: left;">STMicroelectronics</td>
+<td style="text-align: left;">35 V max in, 5 V / 1.5 A out, TO-220</td>
+<td style="text-align: left;">Supplies the 5 V logic rail from 12 V with thermal and short-circuit protection</td>
+</tr>
+<tr>
+<td style="text-align: left;">12 V Power Supply</td>
+<td style="text-align: left;">GST60A12-P1J</td>
+<td style="text-align: left;">MEAN WELL</td>
+<td style="text-align: left;">12 V, 5 A, 60 W AC/DC adapter</td>
+<td style="text-align: left;">Matches the motor rail with current margin for motor startup and stall</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microcontroller-pinout-table-pic18f57q43">Microcontroller Pinout Table (PIC18F57Q43)</h2>
+<p>Pin assignments match the final schematic and PCB.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">PIC Pin</th>
+<th style="text-align: center;">Curiosity Nano Pin</th>
+<th style="text-align: left;">Peripheral (MCC)</th>
+<th style="text-align: center;">Direction</th>
+<th style="text-align: left;">Connected To</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">RA0</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: left;">ADCC, channel ANA0</td>
+<td style="text-align: center;">Input (analog)</td>
+<td style="text-align: left;">MCP6004 output (U1B)</td>
+<td style="text-align: left;">Reads the conditioned IR sensor signal for garment detection</td>
+</tr>
+<tr>
+<td style="text-align: left;">RB0</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: left;">PWM [module #]</td>
+<td style="text-align: center;">Output</td>
+<td style="text-align: left;">FAN8011N FORWARD A</td>
+<td style="text-align: left;">Drives the motor forward (fold) with speed control</td>
+</tr>
+<tr>
+<td style="text-align: left;">RB3</td>
+<td style="text-align: center;">47</td>
+<td style="text-align: left;">PWM [module #]</td>
+<td style="text-align: center;">Output</td>
+<td style="text-align: left;">FAN8011N REVERSE A</td>
+<td style="text-align: left;">Drives the motor in reverse (return to start)</td>
+</tr>
+<tr>
+<td style="text-align: left;">RC4</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">GPIO</td>
+<td style="text-align: center;">Input</td>
+<td style="text-align: left;">Start pushbutton (SW3), 10 kΩ pull-down</td>
+<td style="text-align: left;">Starts a folding cycle</td>
+</tr>
+<tr>
+<td style="text-align: left;">RC5</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">GPIO</td>
+<td style="text-align: center;">Input</td>
+<td style="text-align: left;">Stop pushbutton (SW2), 10 kΩ pull-down</td>
+<td style="text-align: left;">Stops the motor</td>
+</tr>
+<tr>
+<td style="text-align: left;">RF2</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: left;">GPIO</td>
+<td style="text-align: center;">Output</td>
+<td style="text-align: left;">Red LED (D1) through 1 kΩ resistor</td>
+<td style="text-align: left;">Status indicator</td>
+</tr>
+<tr>
+<td style="text-align: left;">RF0</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: left;">UART3 TX (via PPS)</td>
+<td style="text-align: center;">Output</td>
+<td style="text-align: left;">Ribbon connector J2</td>
+<td style="text-align: left;">Sends messages to the next subsystem</td>
+</tr>
+<tr>
+<td style="text-align: left;">RF1</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: left;">UART3 RX (via PPS)</td>
+<td style="text-align: center;">Input</td>
+<td style="text-align: left;">Ribbon connector J2</td>
+<td style="text-align: left;">Receives messages from the previous subsystem</td>
+</tr>
+<tr>
+<td style="text-align: left;">GND</td>
+<td style="text-align: center;">15, 33, 42</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Board ground</td>
+<td style="text-align: left;">Common ground for all subsystems</td>
+</tr>
+</tbody>
+</table>
+<hr>
 <p>This page compares the components considered for the laundry-folding robot. Each section compares several possible solutions based on electrical requirements, cost, performance, and compatibility with the overall system.</p>
 <hr>
 <h2 id="dc-motor">DC Motor</h2>
@@ -1465,7 +1654,7 @@
 <li><strong>Part:</strong> DFRobot FIT0186</li>
 <li><strong>Torque:</strong> 1765 mN·m</li>
 <li><strong>Price:</strong> $16.50</li>
-<li><strong>Product Link:</strong> <a href="https://www.digikey.com/en/products/detail/dfrobot/FIT0492-A/7087165?s=N4IgTCBcDaIGIEkAqAGALATjAWgIIgF0BfIA">DigiKey Product Page</a></li>
+<li><strong>Product Link:</strong> <a href="https://www.digikey.com/en/products/result?keywords=FIT0186">DigiKey Product Page</a></li>
 </ul>
 <table>
 <thead>
@@ -1493,8 +1682,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Choice:</strong> Option 3: DFRobot FIT0186</p>
-<p><strong>Rationale:</strong> The DFRobot FIT0186 was selected because it provides the highest rated torque of the three motor options at 1765 mN·m and includes a built-in incremental encoder. The encoder is particularly useful for the folding robot because the PIC can use the encoder feedback to determine how far the folding panel has rotated instead of relying only on timing. This should provide more repeatable 90–180° movements when different weights of clothing are placed on the panel. Although the FIT0186 is more expensive and operates at a higher speed than the other options, PWM and encoder feedback can be used to control its motion. Its combination of higher torque and position feedback makes it the best choice for accurately controlling the folding panels.</p>
+<p><strong>Choice:</strong> Option 2: DFRobot FIT0492-A</p>
+<p><strong>Rationale:</strong> The FIT0492-A was originally ranked below the FIT0186, but it was chosen for the final design. Its 50 RPM output is about five times slower than the 251 RPM FIT0186, so the folding panel moves at a speed that is easy to control and safe for the user, and the PIC needs only a modest PWM duty cycle. Its 883 mN·m rated torque is enough to lift the hinged panel and a garment. Its 12 V rating matches the existing motor rail, and its approximately 2.19 A stall current is well within the 5 A capacity of the GST60A12-P1J supply. It also costs $4.60 less than the FIT0186. The trade-off is that it has no encoder, so the panel position is controlled by [timed PWM runs / limit switches — fill in what your code actually does]. A FIT0186 with encoder feedback is listed as a possible improvement on the Hardware V2.0 page.</p>
 <hr>
 <h2 id="reflective-ir-sensor">Reflective IR Sensor</h2>
 <h3 id="option-1-tt-electronicsoptek-opb732">Option 1 — TT Electronics/Optek OPB732</h3>
@@ -1787,7 +1976,7 @@
 <li><strong>Load Voltage:</strong> 4.5–37 V</li>
 <li><strong>Part:</strong> DRV8876PWPR</li>
 <li><strong>Price:</strong> $2.07</li>
-<li><strong>Product Link:</strong> <a href="https://www.digikey.com/en/products/detail/monolithic-power-systems-inc/MP6612GF-P/24709807?s=N4IgTCBcDaILIAUBsSCMYDiAxAtAkAugL5A">DigiKey Product Page</a></li>
+<li><strong>Product Link:</strong> <a href="https://www.digikey.com/en/products/result?keywords=DRV8876PWPR">DigiKey Product Page</a></li>
 </ul>
 <table>
 <thead>
@@ -1858,8 +2047,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Choice:</strong> Option 2: DRV8876PWPR</p>
-<p><strong>Rationale:</strong> The DRV8876PWPR was selected because it provides a good balance between current capability, cost, and compatibility with the 12 V motor system. Its 3.5 A output capability provides sufficient current capacity for the approximately 2.19 A locked-rotor current of the FIT0492 motors considered during the design. It also supports PWM control, allowing the PIC to control motor speed and produce smoother folding movements. Unlike the less expensive TB67H450FNG,EL, the DRV8876PWPR is listed as an active component rather than "Not For New Designs." At $2.07, it provides the required bidirectional motor-control functionality without the additional cost of the 5 A MP6612GF-P.</p>
+<p><strong>Choice:</strong> FAN8011N (final design; see note below). Originally selected: Option 2, DRV8876PWPR.</p>
+<p><strong>Rationale:</strong> The DRV8876PWPR was originally selected for its balance of current capability, cost, and active production status. In the final design it was replaced by the <strong>FAN8011N</strong>, a through-hole motor driver available in the Peralta 109 lab inventory. The FAN8011N has separate FORWARD and REVERSE inputs, so the PIC drives it with two PWM signals (RB0 forward, RB3 reverse) to run the folding panel in both directions and return it to the start position. Using a lab part removed a purchase, and the through-hole package is much easier to hand-solder than the DRV8876's exposed-pad HTSSOP, which lowered the risk during PCB assembly. Key ratings from the FAN8011N datasheet: motor supply voltage [<strong> V max], output current [</strong> A per channel], logic supply [__ V].</p>
 <hr>
 <h2 id="12-v-power-supply">12 V Power Supply</h2>
 <h3 id="option-1-mean-well-gst60a12-p1j">Option 1 — MEAN WELL GST60A12-P1J</h3>
