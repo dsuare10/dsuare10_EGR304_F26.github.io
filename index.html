@@ -999,7 +999,7 @@ Arizona State University<br><p></p>
 <ul>
 <li>An <strong>OPB732 reflective IR sensor</strong>, conditioned by an <strong>MCP6004 op-amp</strong> and read by the PIC's 12-bit ADC, detects when a garment is on the platform.</li>
 <li>A <strong>FAN8011N H-bridge</strong> drives a <strong>DFRobot FIT0492-A 12 V gearmotor</strong> forward and in reverse to fold the panel and return it to its start position.</li>
-<li>A <strong>red status LED</strong> shows the system state, and <strong>UART3</strong> (RF0/RF1) connects my board to my teammates' boards.</li>
+<li>A two-way <strong>UART link</strong> with Zainan's photoresistor board: my board sends its IR detection state, and his board tells my board when to run the motor. A <strong>red LED</strong> shows when the motor is running.</li>
 <li>The board is powered by a <strong>12 V, 5 A MEAN WELL adapter</strong>, with an <strong>L7805CV regulator</strong> supplying the 5 V logic rail.</li>
 </ul>
 <p><strong>Team 209 members:</strong></p>
@@ -1017,7 +1017,7 @@ Arizona State University<br><p></p>
 </tr>
 <tr>
 <td style="text-align: left;">Kristen Giovanetto</td>
-<td style="text-align: left;">Stepper and DC motor control</td>
+<td style="text-align: left;">Second DC motor folding panel</td>
 </tr>
 <tr>
 <td style="text-align: left;">Zainan Zarif</td>
@@ -1059,8 +1059,16 @@ Arizona State University<br><p></p>
 <td style="text-align: left;">Current requirements on the 12 V and 5 V rails and how they shaped the design</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="pcb-design-files/PCB%20Design.md">PCB Design</a></td>
+<td style="text-align: left;"><a href="06-PCB-Design/PCB-Design/">PCB Design</a></td>
 <td style="text-align: left;">PCB layout, photos of the built board, and manufacturing files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="07-Hardware-V2/Hardware-V2/">Hardware V2.0</a></td>
+<td style="text-align: left;">What I would improve in a second version of the board, and why</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="08-Resources/Resources/">Resources</a></td>
+<td style="text-align: left;">Final firmware project and design source files</td>
 </tr>
 </tbody>
 </table>
