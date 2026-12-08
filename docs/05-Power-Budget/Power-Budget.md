@@ -37,7 +37,6 @@ The power budget guided several design decisions:
 
 * **Both rails are adequately powered.** The 12 V supply has 2.25 A of headroom over the worst-case motor load, and the 5 V regulator uses only about 13% of its rated current.
 * **The 12 V supply runs everything.** One adapter supplies both rails and still has about 2.06 A left over, so no second power source is needed.
-* **The fuse rating is too low.** The 1 A fuse (F1) is in series with the entire 12 V input, but the worst-case load is 2.75 A. A motor stall, or possibly the motor's startup surge, can blow the fuse. In a revised design, F1 should be a slow-blow fuse rated around 3 A: above the normal load, but below the supply's 5 A limit. This is discussed on the Hardware V2.0 page.
 * **The regulator's heat is the main thermal concern.** At about 1.3 W in the worst case, the L7805CV should have a heatsink or more copper area on the PCB.
 
 ## Resources
