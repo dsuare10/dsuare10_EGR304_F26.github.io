@@ -41,7 +41,6 @@ Requirement numbers refer to the team's [Product Requirements](https://asu-egr30
 * **Motor:** finalized as the **DFRobot FIT0492-A**. Its 50 RPM output gives more controlled panel movement than faster options, at a lower cost.
 * **Communication:** the connector lines were changed from single digital signals to **UART TX/RX** on RF0/RF1 so that all subsystems can share one message protocol.
 * **Pin assignments:** updated to match the final schematic: motor direction outputs on RB0/RB3, LED on RF2, and buttons on RC4/RC5.
-* [Add any change you made because of teaching-team or design-review feedback.]
 
 ## Source Files
 
