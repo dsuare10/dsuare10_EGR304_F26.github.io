@@ -8,11 +8,11 @@ title: Power Budget
 
 A power budget was created to check that the power supply and voltage regulator can safely power every component in my subsystem. Each major electrical component was listed with its supply voltage and absolute maximum current. The components were grouped by power rail (12 V and 5 V) and their currents were totaled. A 25% safety margin was added to each rail. The required current on each rail was then compared with what the MEAN WELL GST60A12-P1J supply and the L7805CV regulator can provide.
 
-![Power Budget Page 1](Screenshot_2026-12-07_201921.png)
+![Power Budget Page 1](Screenshot%202026-12-07%20201921.png)
 
 **Figure 1:** Power budget, page 1: major components, 12 V rail, and 5 V rail.
 
-![Power Budget Page 2](Screenshot_2026-12-07_201931.png)
+![Power Budget Page 2](Screenshot%202026-12-07%20201931.png)
 
 **Figure 2:** Power budget, page 2: external power source summary.
 
