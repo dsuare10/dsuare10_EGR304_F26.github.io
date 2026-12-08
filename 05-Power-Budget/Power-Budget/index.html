@@ -988,9 +988,9 @@
 <tr>
 <td style="text-align: left;">+12 V motor rail</td>
 <td style="text-align: left;">GST60A12-P1J (12 V, 5 A)</td>
-<td style="text-align: center;">2,750 mA</td>
+<td style="text-align: center;">2,788 mA</td>
 <td style="text-align: center;">5,000 mA</td>
-<td style="text-align: center;">2,250 mA</td>
+<td style="text-align: center;">2,212 mA</td>
 </tr>
 <tr>
 <td style="text-align: left;">+5 V logic rail</td>
@@ -1002,24 +1002,25 @@
 <tr>
 <td style="text-align: left;">Total from 12 V supply</td>
 <td style="text-align: left;">GST60A12-P1J</td>
-<td style="text-align: center;">2,938 mA</td>
+<td style="text-align: center;">2,976 mA</td>
 <td style="text-align: center;">5,000 mA</td>
-<td style="text-align: center;">2,062 mA</td>
+<td style="text-align: center;">2,024 mA</td>
 </tr>
 </tbody>
 </table>
 <h2 id="how-the-power-budget-was-used">How the Power Budget Was Used</h2>
 <p>The power budget guided several design decisions:</p>
 <ol>
-<li><strong>Choosing the 12 V supply.</strong> The motor's 2.19 A stall current is the largest load in the system. With the 25% margin, the 12 V rail needs 2.75 A in the worst case. This ruled out the 3 A PEAD36B-12-B2, which would have left almost no headroom, and led to the 5 A GST60A12-P1J. The first version of this budget showed the 12 V rail was short on capacity; the final version shows <strong>2.25 A of headroom</strong>.</li>
+<li><strong>Choosing the 12 V supply.</strong> The motor's 2.19 A stall current is the largest load in the system. With the 25% margin, the 12 V rail needs about 2.79 A in the worst case (motor stall plus the H-bridge's 40 mA maximum supply current). This ruled out the 3 A PEAD36B-12-B2, which would have left almost no headroom, and led to the 5 A GST60A12-P1J. The first version of this budget showed the 12 V rail was short on capacity; the final version shows <strong>2.21 A of headroom</strong>.</li>
 <li><strong>Choosing the motor.</strong> Using absolute maximum (stall) current instead of running current sized the design for the worst case: a jammed panel or a heavy garment. The FIT0492-A's 2.19 A stall current fits comfortably within the supply.</li>
 <li><strong>Checking the 5 V regulator.</strong> The 5 V rail needs only about 188 mA, so the L7805CV's 1.5 A rating is more than enough. Because the regulator is linear, it drops 7 V as heat: about (12 V − 5 V) × 0.188 A ≈ <strong>1.3 W</strong> at worst case. That is why a TO-220 package was chosen, and the regulator should be expected to run warm. A small heatsink is recommended.</li>
-<li><strong>Checking the H-bridge.</strong> The H-bridge must carry the motor's full current, so its output-current rating was compared against the 2.19 A stall current.</li>
+<li><strong>Checking the H-bridge.</strong> The H-bridge must carry the motor's full current, so its output-current rating was compared against the 2.19 A stall current. The FAN8011N's datasheet (Fairchild FAN8100N) lists a 1.5 A peak output current per channel and a 10.5 V absolute maximum motor supply, so the driver is under-rated for both the motor's stall current and the 12 V rail. This is the main issue for a revised design.</li>
 </ol>
 <h2 id="conclusions">Conclusions</h2>
 <ul>
-<li><strong>Both rails are adequately powered.</strong> The 12 V supply has 2.25 A of headroom over the worst-case motor load, and the 5 V regulator uses only about 13% of its rated current.</li>
-<li><strong>The 12 V supply runs everything.</strong> One adapter supplies both rails and still has about 2.06 A left over, so no second power source is needed.</li>
+<li><strong>Both rails are adequately powered.</strong> The 12 V supply has 2.21 A of headroom over the worst-case motor load, and the 5 V regulator uses only about 13% of its rated current.</li>
+<li><strong>The 12 V supply runs everything.</strong> One adapter supplies both rails and still has about 2.02 A left over, so no second power source is needed.</li>
+<li><strong>The H-bridge is the weak point.</strong> The supply has plenty of current, but the FAN8011N (FAN8100N datasheet) is rated for only 1.5 A peak and 10.5 V maximum, below the motor's 2.19 A stall current and the 12 V rail. A revised design should use a driver rated for at least 12 V and 2.5 A.</li>
 <li><strong>The regulator's heat is the main thermal concern.</strong> At about 1.3 W in the worst case, the L7805CV should have a heatsink or more copper area on the PCB.</li>
 </ul>
 <h2 id="resources">Resources</h2>
