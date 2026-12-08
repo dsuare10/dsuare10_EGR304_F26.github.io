@@ -312,7 +312,7 @@ The lab part is labeled FAN8011N, and the datasheet provided for it is the Fairc
 | Peak output current per channel | 1.5 A | 2.19 A motor stall | **No** |
 | Input voltage (absolute maximum) | 10.0 V | 5 V logic | Yes |
 
-**Limitation:** The driver is meant for low-voltage motors. Powering it from the 12 V rail exceeds its 10.5 V absolute maximum motor-supply rating, and the FIT0492-A's 2.19 A stall current exceeds its 1.5 A peak output rating. During testing, the motor was [describe how the driver behaved: worked normally / got hot / failed]. Replacing it with a driver rated for 12 V and at least 2.2 A, such as the DRV8876 originally selected, is the main recommendation on the Hardware V2.0 page.
+**Limitation:** The driver is meant for low-voltage motors. Powering it from the 12 V rail exceeds its 10.5 V absolute maximum motor-supply rating, and the FIT0492-A's 2.19 A stall current exceeds its 1.5 A peak output rating. During testing, the FAN8011N drove the motor reliably in both directions. This is likely because the motor's normal running current is well below its 2.19 A stall current, and the board was not tested under a stalled motor. The driver's built-in thermal shutdown and short-circuit protection add some safety, but because it runs outside its datasheet ratings, its long-term reliability is not guaranteed. Replacing it with a driver rated for 12 V and at least 2.2 A, such as the DRV8876 originally selected, is the main recommendation on the Hardware V2.0 page.
 
 ---
 
