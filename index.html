@@ -483,6 +483,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#navigating-this-datasheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Navigating This Datasheet
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -880,6 +889,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#navigating-this-datasheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Navigating This Datasheet
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -908,27 +926,88 @@
 <p></p><center>
 <font size="6">Diego Suarez Datasheet</font><br>
 as part of<br>
-<font size="8"> Project Name</font><br>
+<font size="8">Automated Laundry Folding Device</font><br>
 for<br>
-<font size="5"> Team 209 </font><br><p></p>
-<p><strong>Submission: September, 01, 2026</strong>
+<font size="5">Team 209, EGR 304, Fall 2026</font><br>
+Arizona State University<br><p></p>
+<p><strong>Final Report Submission: December 2026</strong>
 </p></center><p></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="01-Block-Diagram/Individual_Block_Diagram.png" data-desc-position="bottom"><img alt="Individual Block Diagram" src="01-Block-Diagram/Individual_Block_Diagram.png"></a></p>
 <h2 id="introduction">Introduction</h2>
-<ul>
-<li>This needs to be updated so that a reader gets an idea of the purpose of this datasheet.</li>
-</ul>
+<p>This datasheet documents my individual subsystem for Team 209's Automated Laundry Folding Device. It covers the subsystem's block diagram, component selection, bill of materials, schematic, power budget, and PCB design. Together they explain what the subsystem does, why each part was chosen, and how the hardware was built and tested.</p>
 <h3 id="project-summary">Project Summary</h3>
-<ul>
-<li>This needs to be updated to reflect <ins>your version</ins> of the team project, so when shared not via the team's report, the reader gets an idea of the direction of the project and how your work will contribute to the overall success.</li>
-<li>Add context that ties into the link to your <a href="https://embedded-systems-design.github.io/EGR304TeamTemplate/">team report.</a></li>
-</ul>
+<p>Team 209 is building an automated laundry folding device for busy households. The device has a stationary central platform surrounded by three folding panels. After the user places a garment on the platform and starts a cycle, the panels fold the garment one at a time and then return to their starting positions, ready for the next garment. Each team member designed one subsystem on a PIC18F57Q43 Curiosity Nano, and the boards connect through 8-pin connectors so they can work as one system.</p>
+<p>The full team project, including user needs, product requirements, design ideation, and the team block diagram, is documented on the <a href="https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/">Team 209 Report Website</a>.</p>
 <h3 id="my-contribution">My Contribution</h3>
+<p>My subsystem <strong>detects the garment and drives one of the motor-operated folding panels</strong>:</p>
 <ul>
-<li>This needs to be updated to reflect a team introduction</li>
-<li>Content should also help an unfamiliar reader navigate to areas of interest. Information like:</li>
+<li>An <strong>OPB732 reflective IR sensor</strong>, conditioned by an <strong>MCP6004 op-amp</strong> and read by the PIC's 12-bit ADC, detects when a garment is on the platform.</li>
+<li>A <strong>FAN8011N H-bridge</strong> drives a <strong>DFRobot FIT0492-A 12 V gearmotor</strong> forward and in reverse to fold the panel and return it to its start position.</li>
+<li>A <strong>red status LED</strong> shows the system state, and <strong>UART3</strong> (RF0/RF1) connects my board to my teammates' boards.</li>
+<li>The board is powered by a <strong>12 V, 5 A MEAN WELL adapter</strong>, with an <strong>L7805CV regulator</strong> supplying the 5 V logic rail.</li>
 </ul>
-<p>To review the details listed of the material used to construct the subsection, you can review it in the <a href="https://embedded-systems-design.github.io/EGR304DataSheetTemplate/03-BOM/BOM/">"BOM"</a> section of the datasheet.</p>
-<p>For all the sections</p>
+<p><strong>Team 209 members:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Team Member</th>
+<th style="text-align: left;">Subsystem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Diego Suarez</td>
+<td style="text-align: left;">IR garment detection and DC motor folding panel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kristen Giovanetto</td>
+<td style="text-align: left;">Stepper and DC motor control</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zainan Zarif</td>
+<td style="text-align: left;">Photoresistor garment detection, start/stop controls, and status LED</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ruben Esquer</td>
+<td style="text-align: left;">Linear actuator folding panel</td>
+</tr>
+</tbody>
+</table>
+<h2 id="navigating-this-datasheet">Navigating This Datasheet</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Section</th>
+<th style="text-align: left;">What You Will Find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="01-Block-Diagram/Block-Diagram/">Block Diagram</a></td>
+<td style="text-align: left;">How the subsystem's parts connect, and how each one supports the team's product requirements</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="02-Component-Selection/Component_Selection/">Component Selection</a></td>
+<td style="text-align: left;">The options compared for each major part, the final choices, and the microcontroller pinout</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="03-BOM/BOM/">Bill of Materials</a></td>
+<td style="text-align: left;">Every component on the board, with quantities, costs, vendors, and reference designators</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="04-Schematic/schematic/">Schematic</a></td>
+<td style="text-align: left;">The full circuit, a section-by-section description, and downloadable KiCad files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="05-Power-Budget/Power-Budget/">Power Budget</a></td>
+<td style="text-align: left;">Current requirements on the 12 V and 5 V rails and how they shaped the design</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="pcb-design-files/PCB%20Design/">PCB Design</a></td>
+<td style="text-align: left;">PCB layout, photos of the built board, and manufacturing files</td>
+</tr>
+</tbody>
+</table>
 
 
 
