@@ -42,4 +42,4 @@ The power budget guided several design decisions:
 
 ## Resources
 
-The power budget is available as a [PDF](PowerBudget_final.pdf) and as a [Microsoft Excel spreadsheet](PowerBudget.xlsx).
+The power budget is available as a [PDF](PowerBudget_final%20%281%29.pdf) and as a [Microsoft Excel spreadsheet](PowerBudget%20%281%29.xlsx).
