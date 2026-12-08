@@ -33,7 +33,7 @@ My subsystem **detects the garment and drives one of the motor-operated folding 
 
 * An **OPB732 reflective IR sensor**, conditioned by an **MCP6004 op-amp** and read by the PIC's 12-bit ADC, detects when a garment is on the platform.
 * A **FAN8011N H-bridge** drives a **DFRobot FIT0492-A 12 V gearmotor** forward and in reverse to fold the panel and return it to its start position.
-* A **red status LED** shows the system state, and **UART3** (RF0/RF1) connects my board to my teammates' boards.
+* A two-way **UART link** with Zainan's photoresistor board: my board sends its IR detection state, and his board tells my board when to run the motor. A **red LED** shows when the motor is running.
 * The board is powered by a **12 V, 5 A MEAN WELL adapter**, with an **L7805CV regulator** supplying the 5 V logic rail.
 
 **Team 209 members:**
@@ -41,7 +41,7 @@ My subsystem **detects the garment and drives one of the motor-operated folding 
 | Team Member | Subsystem |
 |:---|:---|
 | Diego Suarez | IR garment detection and DC motor folding panel |
-| Kristen Giovanetto | Stepper and DC motor control |
+| Kristen Giovanetto | Second DC motor folding panel |
 | Zainan Zarif | Photoresistor garment detection, start/stop controls, and status LED |
 | Ruben Esquer | Linear actuator folding panel |
 
@@ -54,4 +54,6 @@ My subsystem **detects the garment and drives one of the motor-operated folding 
 | [Bill of Materials](03-BOM/BOM.md) | Every component on the board, with quantities, costs, vendors, and reference designators |
 | [Schematic](04-Schematic/schematic.md) | The full circuit, a section-by-section description, and downloadable KiCad files |
 | [Power Budget](05-Power-Budget/Power-Budget.md) | Current requirements on the 12 V and 5 V rails and how they shaped the design |
-| [PCB Design](pcb-design-files/PCB%20Design.md) | PCB layout, photos of the built board, and manufacturing files |
+| [PCB Design](06-PCB-Design/PCB-Design.md) | PCB layout, photos of the built board, and manufacturing files |
+| [Hardware V2.0](07-Hardware-V2/Hardware-V2.md) | What I would improve in a second version of the board, and why |
+| [Resources](08-Resources/Resources.md) | Final firmware project and design source files |
