@@ -1,7 +1,7 @@
 ---
 title: Individal Block Diagram
 
-<img width="832" height="732" alt="Individual_BlockDiagram drawio (3)" src="https://github.com/user-attachments/assets/305f085c-79e7-4d11-b8cc-03b2ea24e4a3" />
+<img width="873" height="746" alt="Individual_BlockDiagram drawio (4)" src="https://github.com/user-attachments/assets/8cebe39b-7c18-443a-96ba-f173efd5673c" />
 
 ## Description
 
