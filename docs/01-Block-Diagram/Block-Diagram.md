@@ -44,4 +44,4 @@ Requirement numbers refer to the team's [Product Requirements](https://asu-egr30
 
 ## Source Files
 
-The draw.io source file for the block diagram can be downloaded [here](Block_Diagram_Source.zip).
+The draw.io source file for the block diagram can be downloaded [here](Individual_Block_Diagram.zip).
