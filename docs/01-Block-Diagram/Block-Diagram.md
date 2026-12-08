@@ -1,8 +1,51 @@
+title: Individual Block Diagram
 ---
-title: Individal Block Diagram
 
-<img width="873" height="746" alt="Individual_BlockDiagram drawio (4)" src="https://github.com/user-attachments/assets/8cebe39b-7c18-443a-96ba-f173efd5673c" />
+# Individual Block Diagram
+
+![Individual Block Diagram](Individual_Block_Diagram.png)
+
+**Figure 1:** Final block diagram of my subsystem for the Team 209 Automated Laundry Folding Device.
 
 ## Description
 
-This block diagram shows how the PIC18F57Q43 Curiosity Nano acts as the main controller for the system. The IR sensor sends an analog signal through the operational amplifier to the microcontroller, allowing it to detect objects or garments. Based on the sensor readings and start/stop button inputs, the microcontroller controls the DC motor through an H-bridge and provides an LED status indicator. The two connectors provide additional digital and analog connections for communication with other parts of the overall folding system.
+My subsystem detects a garment on the folding platform and drives one of the device's motor-operated folding panels. It is built around a Microchip PIC18F57Q43 Curiosity Nano, which reads the sensor, takes the user's start and stop inputs, runs the motor, and exchanges messages with my teammates' boards.
+
+**Power.** An external MEAN WELL GST60A12-P1J adapter supplies 12 V at up to 5 A through a barrel jack with a 1 A fuse. The 12 V rail powers the FAN8011N H-bridge and the DFRobot FIT0492-A gearmotor. An STMicroelectronics L7805CV linear regulator steps 12 V down to 5 V for the logic side: the PIC, the MCP6004 op-amp, and the OPB732 IR sensor.
+
+**Sensing.** The OPB732 reflective IR sensor detects when a garment is on the platform. Its phototransistor output is a small analog signal, so it is amplified and buffered by the MCP6004 op-amp before reaching ADC input RA0. The PIC compares the reading to a threshold, which can be adjusted for different fabrics.
+
+**Motor control.** When a garment is detected and the user presses the Start button (RC4), the PIC sends PWM signals on RB0 (forward) and RB3 (reverse) to the FAN8011N H-bridge. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. PWM also limits the panel's speed. The Stop button (RC5) stops the motor at any time.
+
+**Status and communication.** A red LED on RF2 shows whether the system is folding or idle. RF0 (UART TX) and RF1 (UART RX) connect through Connector 1 and Connector 2 to the neighboring subsystems in the team's ring of boards. This lets the folding panels run one after another as a single sequence.
+
+## How Each Element Meets Product Requirements
+
+Requirement numbers refer to the team's [Product Requirements](https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/04-Product-Requirements/) page.
+
+| Block | Function | Product Requirements Supported |
+|:---|:---|:---|
+| **PIC18F57Q43 Curiosity Nano** | Runs the folding logic: reads the sensor and buttons, drives the H-bridge, and talks to the other boards | **2.1** runs the fold sequence automatically; **2.2** finishes the cycle without further input; **2.4** returns the panel to its start position |
+| **OPB732 IR Sensor** | Detects that a garment is on the platform before the panel moves | **6.3** prevents operation when no garment is present; **2.1** confirms the start condition for the sequence |
+| **MCP6004 Op-Amp** | Amplifies and buffers the IR sensor signal for the ADC (RA0) | **6.3** gives reliable detection across fabric colors; **4.2** allows the threshold to be tuned for different garments |
+| **FAN8011N H-Bridge** | Lets the 5 V PIC control the 12 V motor in both directions | **1.1** drives the panel to fold the garment; **2.4** reverses the motor to reset the panel |
+| **PWM outputs (RB0, RB3)** | Control the motor's direction and speed | **1.3** smooth, controlled motion reduces mechanical stress over repeated cycles; **2.3** sets a fold speed that is fast but stays controlled |
+| **DFRobot FIT0492-A Gearmotor** | 12 V, 50 RPM, 883 mN·m gearmotor that rotates the folding panel | **1.1** enough torque to lift the panel and garment; **5.1** commercially available part |
+| **Start Button (RC4)** | Starts a folding cycle | **3.3** one input starts a cycle; **1.4** control sits outside the folding mechanism; **6.2** the user's hands stay away from moving parts |
+| **Stop Button (RC5)** | Stops the motor immediately | **6.1** emergency stop |
+| **Red LED (RF2)** | Shows whether a cycle is running or finished | **3.2** shows when a cycle has started and completed |
+| **UART on RF0/RF1, Connectors 1 and 2** | Pass messages between my board and my teammates' boards | **2.1** coordinates the order of all panels in one sequence; **5.2** each subsystem can be disconnected and replaced on its own |
+| **L7805CV 5 V Regulator** | Provides a stable 5 V logic rail from the 12 V supply | **5.1** common, commercially available part; supports reliable sensor and logic operation |
+| **MEAN WELL GST60A12-P1J 12 V, 5 A Supply + 1 A Fuse** | Powers the motor rail; the fuse protects the board | **6.4** enclosed adapter keeps mains wiring away from the user; **6.3** fuse cuts power under a fault |
+
+## Changes Since the Initial Submission
+
+* **H-bridge:** changed from the Monolithic Power Systems MP6612 to the **FAN8011N**, which is available in the Peralta 109 lab inventory and matches the final schematic and PCB.
+* **Motor:** finalized as the **DFRobot FIT0492-A**. Its 50 RPM output gives more controlled panel movement than faster options, at a lower cost.
+* **Communication:** the connector lines were changed from single digital signals to **UART TX/RX** on RF0/RF1 so that all subsystems can share one message protocol.
+* **Pin assignments:** updated to match the final schematic: PWM on RB0/RB3, LED on RF2, and buttons on RC4/RC5.
+* [Add any change you made because of teaching-team or design-review feedback.]
+
+## Source Files
+
+The draw.io source file for the block diagram can be downloaded [here](Block_Diagram_Source.zip).
