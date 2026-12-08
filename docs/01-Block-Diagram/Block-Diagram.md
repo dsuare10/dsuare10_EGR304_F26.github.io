@@ -1,6 +1,3 @@
-title: Individual Block Diagram
----
-
 # Individual Block Diagram
 
 ![Individual Block Diagram](Individual_Block_Diagram.png)
