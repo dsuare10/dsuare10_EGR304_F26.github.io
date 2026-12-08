@@ -2100,7 +2100,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Limitation:</strong> The driver is meant for low-voltage motors. Powering it from the 12 V rail exceeds its 10.5 V absolute maximum motor-supply rating, and the FIT0492-A's 2.19 A stall current exceeds its 1.5 A peak output rating. During testing, the motor was [describe how the driver behaved: worked normally / got hot / failed]. Replacing it with a driver rated for 12 V and at least 2.2 A, such as the DRV8876 originally selected, is the main recommendation on the Hardware V2.0 page.</p>
+<p><strong>Limitation:</strong> The driver is meant for low-voltage motors. Powering it from the 12 V rail exceeds its 10.5 V absolute maximum motor-supply rating, and the FIT0492-A's 2.19 A stall current exceeds its 1.5 A peak output rating. During testing, the FAN8011N drove the motor reliably in both directions. This is likely because the motor's normal running current is well below its 2.19 A stall current, and the board was not tested under a stalled motor. The driver's built-in thermal shutdown and short-circuit protection add some safety, but because it runs outside its datasheet ratings, its long-term reliability is not guaranteed. Replacing it with a driver rated for 12 V and at least 2.2 A, such as the DRV8876 originally selected, is the main recommendation on the Hardware V2.0 page.</p>
 <hr>
 <h2 id="12-v-power-supply">12 V Power Supply</h2>
 <h3 id="option-1-mean-well-gst60a12-p1j">Option 1 — MEAN WELL GST60A12-P1J</h3>
