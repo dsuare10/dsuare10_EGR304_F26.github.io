@@ -26,7 +26,7 @@
 
     
       
-        <title>Block Diagram - EGR 304 Diego Suarez Data Sheet</title>
+        <title>Individual Block Diagram - EGR 304 Diego Suarez Data Sheet</title>
       
     
     
@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#description" class="md-skip">
+        <a href="#individual-block-diagram" class="md-skip">
           Skip to content
         </a>
       
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Block Diagram
+              Individual Block Diagram
             
           </span>
         </div>
@@ -486,12 +486,14 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
   <span class="md-ellipsis">
-    Block Diagram
+    Individual Block Diagram
   </span>
   
 
@@ -502,7 +504,7 @@
         
   
   <span class="md-ellipsis">
-    Block Diagram
+    Individual Block Diagram
   </span>
   
 
@@ -513,6 +515,8 @@
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
+  
+    
   
   
     <label class="md-nav__title" for="__toc">
@@ -525,6 +529,33 @@
   <a href="#description" class="md-nav__link">
     <span class="md-ellipsis">
       Description
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-element-meets-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Each Element Meets Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-since-the-initial-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      Changes Since the Initial Submission
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source Files
     </span>
   </a>
   
@@ -849,6 +880,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -860,6 +893,33 @@
   <a href="#description" class="md-nav__link">
     <span class="md-ellipsis">
       Description
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-element-meets-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Each Element Meets Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-since-the-initial-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      Changes Since the Initial Submission
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source Files
     </span>
   </a>
   
@@ -888,19 +948,108 @@
   
 
 
-  <h1>Block Diagram</h1>
-
 <hr>
-<p>title: Individal Block Diagram</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://github.com/user-attachments/assets/8cebe39b-7c18-443a-96ba-f173efd5673c" data-desc-position="bottom"><img width="873" height="746" alt="Individual_BlockDiagram drawio (4)" src="https://github.com/user-attachments/assets/8cebe39b-7c18-443a-96ba-f173efd5673c"></a></p>
+<h1 id="individual-block-diagram">Individual Block Diagram</h1>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="Individual_Block_Diagram.png" data-desc-position="bottom"><img alt="Individual Block Diagram" src="Individual_Block_Diagram.png"></a></p>
+<p><strong>Figure 1:</strong> Final block diagram of my subsystem for the Team 209 Automated Laundry Folding Device.</p>
 <h2 id="description">Description</h2>
-<p>This block diagram shows how the PIC18F57Q43 Curiosity Nano acts as the main controller for the system. The IR sensor sends an analog signal through the operational amplifier to the microcontroller, allowing it to detect objects or garments. Based on the sensor readings and start/stop button inputs, the microcontroller controls the DC motor through an H-bridge and provides an LED status indicator. The two connectors provide additional digital and analog connections for communication with other parts of the overall folding system.</p>
+<p>My subsystem detects a garment on the folding platform and drives one of the device's motor-operated folding panels. It is built around a Microchip PIC18F57Q43 Curiosity Nano, which reads the sensor, takes the user's start and stop inputs, runs the motor, and exchanges messages with my teammates' boards.</p>
+<p><strong>Power.</strong> An external MEAN WELL GST60A12-P1J adapter supplies 12 V at up to 5 A through a barrel jack with a 1 A fuse. The 12 V rail powers the FAN8011N H-bridge and the DFRobot FIT0492-A gearmotor. An STMicroelectronics L7805CV linear regulator steps 12 V down to 5 V for the logic side: the PIC, the MCP6004 op-amp, and the OPB732 IR sensor.</p>
+<p><strong>Sensing.</strong> The OPB732 reflective IR sensor detects when a garment is on the platform. Its phototransistor output is a small analog signal, so it is amplified and buffered by the MCP6004 op-amp before reaching ADC input RA0. The PIC compares the reading to a threshold, which can be adjusted for different fabrics.</p>
+<p><strong>Motor control.</strong> When a garment is detected and the user presses the Start button (RC4), the PIC sends PWM signals on RB0 (forward) and RB3 (reverse) to the FAN8011N H-bridge. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. PWM also limits the panel's speed. The Stop button (RC5) stops the motor at any time.</p>
+<p><strong>Status and communication.</strong> A red LED on RF2 shows whether the system is folding or idle. RF0 (UART TX) and RF1 (UART RX) connect through Connector 1 and Connector 2 to the neighboring subsystems in the team's ring of boards. This lets the folding panels run one after another as a single sequence.</p>
+<h2 id="how-each-element-meets-product-requirements">How Each Element Meets Product Requirements</h2>
+<p>Requirement numbers refer to the team's <a href="https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/04-Product-Requirements/">Product Requirements</a> page.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Block</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Product Requirements Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PIC18F57Q43 Curiosity Nano</strong></td>
+<td style="text-align: left;">Runs the folding logic: reads the sensor and buttons, drives the H-bridge, and talks to the other boards</td>
+<td style="text-align: left;"><strong>2.1</strong> runs the fold sequence automatically; <strong>2.2</strong> finishes the cycle without further input; <strong>2.4</strong> returns the panel to its start position</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OPB732 IR Sensor</strong></td>
+<td style="text-align: left;">Detects that a garment is on the platform before the panel moves</td>
+<td style="text-align: left;"><strong>6.3</strong> prevents operation when no garment is present; <strong>2.1</strong> confirms the start condition for the sequence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MCP6004 Op-Amp</strong></td>
+<td style="text-align: left;">Amplifies and buffers the IR sensor signal for the ADC (RA0)</td>
+<td style="text-align: left;"><strong>6.3</strong> gives reliable detection across fabric colors; <strong>4.2</strong> allows the threshold to be tuned for different garments</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FAN8011N H-Bridge</strong></td>
+<td style="text-align: left;">Lets the 5 V PIC control the 12 V motor in both directions</td>
+<td style="text-align: left;"><strong>1.1</strong> drives the panel to fold the garment; <strong>2.4</strong> reverses the motor to reset the panel</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PWM outputs (RB0, RB3)</strong></td>
+<td style="text-align: left;">Control the motor's direction and speed</td>
+<td style="text-align: left;"><strong>1.3</strong> smooth, controlled motion reduces mechanical stress over repeated cycles; <strong>2.3</strong> sets a fold speed that is fast but stays controlled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DFRobot FIT0492-A Gearmotor</strong></td>
+<td style="text-align: left;">12 V, 50 RPM, 883 mN·m gearmotor that rotates the folding panel</td>
+<td style="text-align: left;"><strong>1.1</strong> enough torque to lift the panel and garment; <strong>5.1</strong> commercially available part</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Start Button (RC4)</strong></td>
+<td style="text-align: left;">Starts a folding cycle</td>
+<td style="text-align: left;"><strong>3.3</strong> one input starts a cycle; <strong>1.4</strong> control sits outside the folding mechanism; <strong>6.2</strong> the user's hands stay away from moving parts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stop Button (RC5)</strong></td>
+<td style="text-align: left;">Stops the motor immediately</td>
+<td style="text-align: left;"><strong>6.1</strong> emergency stop</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Red LED (RF2)</strong></td>
+<td style="text-align: left;">Shows whether a cycle is running or finished</td>
+<td style="text-align: left;"><strong>3.2</strong> shows when a cycle has started and completed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>UART on RF0/RF1, Connectors 1 and 2</strong></td>
+<td style="text-align: left;">Pass messages between my board and my teammates' boards</td>
+<td style="text-align: left;"><strong>2.1</strong> coordinates the order of all panels in one sequence; <strong>5.2</strong> each subsystem can be disconnected and replaced on its own</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L7805CV 5 V Regulator</strong></td>
+<td style="text-align: left;">Provides a stable 5 V logic rail from the 12 V supply</td>
+<td style="text-align: left;"><strong>5.1</strong> common, commercially available part; supports reliable sensor and logic operation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MEAN WELL GST60A12-P1J 12 V, 5 A Supply + 1 A Fuse</strong></td>
+<td style="text-align: left;">Powers the motor rail; the fuse protects the board</td>
+<td style="text-align: left;"><strong>6.4</strong> enclosed adapter keeps mains wiring away from the user; <strong>6.3</strong> fuse cuts power under a fault</td>
+</tr>
+</tbody>
+</table>
+<h2 id="changes-since-the-initial-submission">Changes Since the Initial Submission</h2>
+<ul>
+<li><strong>H-bridge:</strong> changed from the Monolithic Power Systems MP6612 to the <strong>FAN8011N</strong>, which is available in the Peralta 109 lab inventory and matches the final schematic and PCB.</li>
+<li><strong>Motor:</strong> finalized as the <strong>DFRobot FIT0492-A</strong>. Its 50 RPM output gives more controlled panel movement than faster options, at a lower cost.</li>
+<li><strong>Communication:</strong> the connector lines were changed from single digital signals to <strong>UART TX/RX</strong> on RF0/RF1 so that all subsystems can share one message protocol.</li>
+<li><strong>Pin assignments:</strong> updated to match the final schematic: PWM on RB0/RB3, LED on RF2, and buttons on RC4/RC5.</li>
+<li>[Add any change you made because of teaching-team or design-review feedback.]</li>
+</ul>
+<h2 id="source-files">Source Files</h2>
+<p>The draw.io source file for the block diagram can be downloaded <a href="Block_Diagram_Source.zip">here</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 
