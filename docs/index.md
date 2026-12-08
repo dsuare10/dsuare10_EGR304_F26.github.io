@@ -1,34 +1,57 @@
 ---
 title: Welcome
 tags:
-- tag1
-- tag2
+- Datasheet
+- Laundry Folding Device
 ---
 <center>
-<font size= "6">Diego Suarez Datasheet</font><br>
+<font size="6">Diego Suarez Datasheet</font><br>
 as part of<br>
-<font size= "8"> Project Name</font><br>
+<font size="8">Automated Laundry Folding Device</font><br>
 for<br>
-<font size= "5"> Team 209 </font><br>
+<font size="5">Team 209, EGR 304, Fall 2026</font><br>
+Arizona State University<br>
 
-**Submission: September, 01, 2026**
+**Final Report Submission: December 2026**
 </center>
+
+![Individual Block Diagram](01-Block-Diagram/Individual_Block_Diagram.png)
 
 ## Introduction
 
-* This needs to be updated so that a reader gets an idea of the purpose of this datasheet.
+This datasheet documents my individual subsystem for Team 209's Automated Laundry Folding Device. It covers the subsystem's block diagram, component selection, bill of materials, schematic, power budget, and PCB design. Together they explain what the subsystem does, why each part was chosen, and how the hardware was built and tested.
 
 ### Project Summary
 
-* This needs to be updated to reflect <ins>your version</ins> of the team project, so when shared not via the team's report, the reader gets an idea of the direction of the project and how your work will contribute to the overall success.
-* Add context that ties into the link to your [team report.](https://embedded-systems-design.github.io/EGR304TeamTemplate/)
+Team 209 is building an automated laundry folding device for busy households. The device has a stationary central platform surrounded by three folding panels. After the user places a garment on the platform and starts a cycle, the panels fold the garment one at a time and then return to their starting positions, ready for the next garment. Each team member designed one subsystem on a PIC18F57Q43 Curiosity Nano, and the boards connect through 8-pin connectors so they can work as one system.
 
+The full team project, including user needs, product requirements, design ideation, and the team block diagram, is documented on the [Team 209 Report Website](https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/).
 
 ### My Contribution
 
-* This needs to be updated to reflect a team introduction
-* Content should also help an unfamiliar reader navigate to areas of interest. Information like:
+My subsystem **detects the garment and drives one of the motor-operated folding panels**:
 
-To review the details listed of the material used to construct the subsection, you can review it in the ["BOM"](https://embedded-systems-design.github.io/EGR304DataSheetTemplate/03-BOM/BOM/) section of the datasheet.
+* An **OPB732 reflective IR sensor**, conditioned by an **MCP6004 op-amp** and read by the PIC's 12-bit ADC, detects when a garment is on the platform.
+* A **FAN8011N H-bridge** drives a **DFRobot FIT0492-A 12 V gearmotor** forward and in reverse to fold the panel and return it to its start position.
+* A **red status LED** shows the system state, and **UART3** (RF0/RF1) connects my board to my teammates' boards.
+* The board is powered by a **12 V, 5 A MEAN WELL adapter**, with an **L7805CV regulator** supplying the 5 V logic rail.
 
-For all the sections
+**Team 209 members:**
+
+| Team Member | Subsystem |
+|:---|:---|
+| Diego Suarez | IR garment detection and DC motor folding panel |
+| Kristen Giovanetto | Stepper and DC motor control |
+| Zainan Zarif | Photoresistor garment detection, start/stop controls, and status LED |
+| Ruben Esquer | Linear actuator folding panel |
+
+## Navigating This Datasheet
+
+| Section | What You Will Find |
+|:---|:---|
+| [Block Diagram](01-Block-Diagram/Block-Diagram.md) | How the subsystem's parts connect, and how each one supports the team's product requirements |
+| [Component Selection](02-Component-Selection/Component_Selection.md) | The options compared for each major part, the final choices, and the microcontroller pinout |
+| [Bill of Materials](03-BOM/BOM.md) | Every component on the board, with quantities, costs, vendors, and reference designators |
+| [Schematic](04-Schematic/schematic.md) | The full circuit, a section-by-section description, and downloadable KiCad files |
+| [Power Budget](05-Power-Budget/Power-Budget.md) | Current requirements on the 12 V and 5 V rails and how they shaped the design |
+| [PCB Design](pcb-design-files/PCB%20Design.md) | PCB layout, photos of the built board, and manufacturing files |
