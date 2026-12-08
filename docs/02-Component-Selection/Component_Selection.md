@@ -30,9 +30,9 @@ Pin assignments match the final schematic and PCB.
 | RC4 | 11 | GPIO | Input | Start pushbutton (SW3), 10 kΩ pull-down | Starts a folding cycle |
 | RC5 | 12 | GPIO | Input | Stop pushbutton (SW2), 10 kΩ pull-down | Stops the motor |
 | RF2 | 27 | GPIO | Output | Red LED (D1) through 1 kΩ resistor | Status indicator |
-| RF0 | 25 | UART3 TX3 | Output | Ribbon connector J2 | Sends messages to the next subsystem |
-| RF1 | 26 | UART3 RX3 | Input | Ribbon connector J2 | Receives messages from the previous subsystem |
-| RF3 | 28 | GPIO | Output | On-board yellow LED0 (Curiosity Nano) | Extra on-board status/debug indicator |
+| RF0 | 25 | UART3 TX3 | Output | Ribbon connector J2 | Sends IR state ('N' near / 'F' far) to Zainan's board, 9600 8N1 |
+| RF1 | 26 | UART3 RX3 | Input | Ribbon connector J2 | Receives motor commands ('1' on / '0' off) from Zainan's board |
+| RF3 | 28 | GPIO | Output | On-board yellow LED0 (Curiosity Nano), active low | On when the IR sensor detects an object |
 | GND | 15, 33, 42 | — | — | Board ground | Common ground for all subsystems |
 
 ---
@@ -100,7 +100,7 @@ This page compares the components considered for the laundry-folding robot. Each
 
 **Choice:** Option 2: DFRobot FIT0492-A
 
-**Rationale:** The FIT0492-A was originally ranked below the FIT0186, but it was chosen for the final design. Its 50 RPM output is about five times slower than the 251 RPM FIT0186, so the folding panel moves at a speed that is easy to control and safe for the user, so the PIC can run it at full voltage without speed control. Its 883 mN·m rated torque is enough to lift the hinged panel and a garment. Its 12 V rating matches the existing motor rail, and its approximately 2.19 A stall current is well within the 5 A capacity of the GST60A12-P1J supply. It also costs $4.60 less than the FIT0186. The trade-off is that it has no encoder, so the panel position is controlled by timing: the PIC runs the motor forward for a set time to fold the panel, then in reverse for the same time to return it. Because the motor's speed changes with load, timing-based positioning is less repeatable than encoder feedback. A FIT0186 with encoder feedback is listed as a possible improvement on the Hardware V2.0 page.
+**Rationale:** The FIT0492-A was originally ranked below the FIT0186, but it was chosen for the final design. Its 50 RPM output is about five times slower than the 251 RPM FIT0186, so the folding panel moves at a speed that is easy to control and safe for the user, so the PIC can run it at full voltage without speed control. Its 883 mN·m rated torque is enough to lift the hinged panel and a garment. Its 12 V rating matches the existing motor rail, and its approximately 2.19 A stall current is well within the 5 A capacity of the GST60A12-P1J supply. It also costs $4.60 less than the FIT0186. The trade-off is that it has no encoder, so the PIC has no position feedback. In the final firmware, the motor runs while the photoresistor board sends a 'motor on' command and stops when it sends 'motor off' or the link times out, so how far the panel travels depends on how long the command lasts. Encoder feedback would make each fold repeatable regardless of garment weight. A FIT0186 with encoder feedback is listed as a possible improvement on the Hardware V2.0 page.
 
 ---
 
