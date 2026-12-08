@@ -12,7 +12,7 @@ My subsystem detects a garment on the folding platform and drives one of the dev
 
 **Sensing.** The OPB732 reflective IR sensor detects when a garment is on the platform. Its phototransistor output is a small analog signal, so it is amplified and buffered by the MCP6004 op-amp before reaching ADC input RA0. The PIC compares the reading to a threshold, which can be adjusted for different fabrics.
 
-**Motor control.** When a garment is detected and the user presses the Start button (RC4), the PIC sends PWM signals on RB0 (forward) and RB3 (reverse) to the FAN8011N H-bridge. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. PWM also limits the panel's speed. The Stop button (RC5) stops the motor at any time.
+**Motor control.** When a garment is detected and the user presses the Start button (RC4), the PIC drives digital outputs RB0 and RB3 to the FAN8011N H-bridge. RB0 high runs the motor forward, RB3 high runs it in reverse, and both low stops it. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. The motor's 50 RPM gearbox keeps the panel's movement slow and controlled. The Stop button (RC5) stops the motor at any time.
 
 **Status and communication.** A red LED on RF2 shows whether the system is folding or idle. RF0 (UART TX) and RF1 (UART RX) connect through Connector 1 and Connector 2 to the neighboring subsystems in the team's ring of boards. This lets the folding panels run one after another as a single sequence.
 
@@ -26,7 +26,7 @@ Requirement numbers refer to the team's [Product Requirements](https://asu-egr30
 | **OPB732 IR Sensor** | Detects that a garment is on the platform before the panel moves | **6.3** prevents operation when no garment is present; **2.1** confirms the start condition for the sequence |
 | **MCP6004 Op-Amp** | Amplifies and buffers the IR sensor signal for the ADC (RA0) | **6.3** gives reliable detection across fabric colors; **4.2** allows the threshold to be tuned for different garments |
 | **FAN8011N H-Bridge** | Lets the 5 V PIC control the 12 V motor in both directions | **1.1** drives the panel to fold the garment; **2.4** reverses the motor to reset the panel |
-| **PWM outputs (RB0, RB3)** | Control the motor's direction and speed | **1.3** smooth, controlled motion reduces mechanical stress over repeated cycles; **2.3** sets a fold speed that is fast but stays controlled |
+| **Motor direction outputs (RB0, RB3)** | Select forward, reverse, or stop at the H-bridge | **2.1** start and stop the panel as part of the automatic sequence; **2.4** the reverse direction returns the panel to its start position |
 | **DFRobot FIT0492-A Gearmotor** | 12 V, 50 RPM, 883 mN·m gearmotor that rotates the folding panel | **1.1** enough torque to lift the panel and garment; **5.1** commercially available part |
 | **Start Button (RC4)** | Starts a folding cycle | **3.3** one input starts a cycle; **1.4** control sits outside the folding mechanism; **6.2** the user's hands stay away from moving parts |
 | **Stop Button (RC5)** | Stops the motor immediately | **6.1** emergency stop |
@@ -40,7 +40,7 @@ Requirement numbers refer to the team's [Product Requirements](https://asu-egr30
 * **H-bridge:** changed from the Monolithic Power Systems MP6612 to the **FAN8011N**, which is available in the Peralta 109 lab inventory and matches the final schematic and PCB.
 * **Motor:** finalized as the **DFRobot FIT0492-A**. Its 50 RPM output gives more controlled panel movement than faster options, at a lower cost.
 * **Communication:** the connector lines were changed from single digital signals to **UART TX/RX** on RF0/RF1 so that all subsystems can share one message protocol.
-* **Pin assignments:** updated to match the final schematic: PWM on RB0/RB3, LED on RF2, and buttons on RC4/RC5.
+* **Pin assignments:** updated to match the final schematic: motor direction outputs on RB0/RB3, LED on RF2, and buttons on RC4/RC5.
 * [Add any change you made because of teaching-team or design-review feedback.]
 
 ## Source Files
