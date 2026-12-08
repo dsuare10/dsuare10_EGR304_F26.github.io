@@ -12,7 +12,7 @@ The table below lists the major components used in the final subsystem. Passive 
 |:---|:---|:---|:---|:---|
 | Microcontroller | PIC18F57Q43 Curiosity Nano | Microchip Technology | 8-bit MCU, 12-bit ADC, PWM, UART, 5 V capable | Required course platform; has the ADC, PWM, and UART peripherals the subsystem needs |
 | DC Motor | FIT0492-A | DFRobot | 12 V, 50 RPM, 883 mN·m, ~2.19 A stall | Slow, controllable panel motion with enough torque to lift a garment |
-| H-Bridge Motor Driver | FAN8011N | Fairchild (onsemi) | Separate forward/reverse inputs, through-hole | Available in lab inventory; easy to hand-solder; bidirectional control |
+| H-Bridge Motor Driver | FAN8011N (datasheet: Fairchild FAN8100N) | Fairchild (onsemi) | 2-channel H-bridge, 9 V recommended max, 1.5 A peak, through-hole | Available in lab inventory; easy to hand-solder; bidirectional control (see voltage limitation below) |
 | Reflective IR Sensor | OPB732 | TT Electronics/Optek | 850 nm reflective, phototransistor output | Non-contact garment detection with the longest sensing range of the options |
 | Operational Amplifier | MCP6004-I/P | Microchip Technology | Quad, rail-to-rail, 1.8–6 V, 1 MHz | Conditions the IR signal for the ADC from the 5 V rail |
 | 5 V Linear Regulator | L7805CV | STMicroelectronics | 35 V max in, 5 V / 1.5 A out, TO-220 | Supplies the 5 V logic rail from 12 V with thermal and short-circuit protection |
@@ -24,14 +24,15 @@ Pin assignments match the final schematic and PCB.
 
 | PIC Pin | Curiosity Nano Pin | Peripheral (MCC) | Direction | Connected To | Purpose |
 |:---|:---:|:---|:---:|:---|:---|
-| RA0 | 43 | ADCC, channel ANA0 | Input (analog) | MCP6004 output (U1B) | Reads the conditioned IR sensor signal for garment detection |
-| RB0 | 46 | PWM [module #] | Output | FAN8011N FORWARD A | Drives the motor forward (fold) with speed control |
-| RB3 | 47 | PWM [module #] | Output | FAN8011N REVERSE A | Drives the motor in reverse (return to start) |
+| RA0 | 43 | ADCC, channel ANA0 (set up in code by register writes) | Input (analog) | MCP6004 output (U1B) | Reads the conditioned IR sensor signal for garment detection |
+| RB0 | 46 | GPIO | Output | FAN8011N FORWARD A | High = motor forward (fold) |
+| RB3 | 47 | GPIO | Output | FAN8011N REVERSE A | High = motor reverse (return); both low = stop |
 | RC4 | 11 | GPIO | Input | Start pushbutton (SW3), 10 kΩ pull-down | Starts a folding cycle |
 | RC5 | 12 | GPIO | Input | Stop pushbutton (SW2), 10 kΩ pull-down | Stops the motor |
 | RF2 | 27 | GPIO | Output | Red LED (D1) through 1 kΩ resistor | Status indicator |
-| RF0 | 25 | UART3 TX (via PPS) | Output | Ribbon connector J2 | Sends messages to the next subsystem |
-| RF1 | 26 | UART3 RX (via PPS) | Input | Ribbon connector J2 | Receives messages from the previous subsystem |
+| RF0 | 25 | UART3 TX3 | Output | Ribbon connector J2 | Sends messages to the next subsystem |
+| RF1 | 26 | UART3 RX3 | Input | Ribbon connector J2 | Receives messages from the previous subsystem |
+| RF3 | 28 | GPIO | Output | On-board yellow LED0 (Curiosity Nano) | Extra on-board status/debug indicator |
 | GND | 15, 33, 42 | — | — | Board ground | Common ground for all subsystems |
 
 ---
@@ -99,7 +100,7 @@ This page compares the components considered for the laundry-folding robot. Each
 
 **Choice:** Option 2: DFRobot FIT0492-A
 
-**Rationale:** The FIT0492-A was originally ranked below the FIT0186, but it was chosen for the final design. Its 50 RPM output is about five times slower than the 251 RPM FIT0186, so the folding panel moves at a speed that is easy to control and safe for the user, and the PIC needs only a modest PWM duty cycle. Its 883 mN·m rated torque is enough to lift the hinged panel and a garment. Its 12 V rating matches the existing motor rail, and its approximately 2.19 A stall current is well within the 5 A capacity of the GST60A12-P1J supply. It also costs $4.60 less than the FIT0186. The trade-off is that it has no encoder, so the panel position is controlled by [timed PWM runs / limit switches — fill in what your code actually does]. A FIT0186 with encoder feedback is listed as a possible improvement on the Hardware V2.0 page.
+**Rationale:** The FIT0492-A was originally ranked below the FIT0186, but it was chosen for the final design. Its 50 RPM output is about five times slower than the 251 RPM FIT0186, so the folding panel moves at a speed that is easy to control and safe for the user, so the PIC can run it at full voltage without speed control. Its 883 mN·m rated torque is enough to lift the hinged panel and a garment. Its 12 V rating matches the existing motor rail, and its approximately 2.19 A stall current is well within the 5 A capacity of the GST60A12-P1J supply. It also costs $4.60 less than the FIT0186. The trade-off is that it has no encoder, so the panel position is controlled by timing: the PIC runs the motor forward for a set time to fold the panel, then in reverse for the same time to return it. Because the motor's speed changes with load, timing-based positioning is less repeatable than encoder feedback. A FIT0186 with encoder feedback is listed as a possible improvement on the Hardware V2.0 page.
 
 ---
 
@@ -299,7 +300,19 @@ This page compares the components considered for the laundry-folding robot. Each
 
 **Choice:** FAN8011N (final design; see note below). Originally selected: Option 2, DRV8876PWPR.
 
-**Rationale:** The DRV8876PWPR was originally selected for its balance of current capability, cost, and active production status. In the final design it was replaced by the **FAN8011N**, a through-hole motor driver available in the Peralta 109 lab inventory. The FAN8011N has separate FORWARD and REVERSE inputs, so the PIC drives it with two PWM signals (RB0 forward, RB3 reverse) to run the folding panel in both directions and return it to the start position. Using a lab part removed a purchase, and the through-hole package is much easier to hand-solder than the DRV8876's exposed-pad HTSSOP, which lowered the risk during PCB assembly. Key ratings from the FAN8011N datasheet: motor supply voltage [__ V max], output current [__ A per channel], logic supply [__ V].
+**Rationale:** The DRV8876PWPR was originally selected for its balance of current capability, cost, and active production status. In the final design it was replaced by the **FAN8011N**, a through-hole motor driver from the Peralta 109 lab inventory. Using a lab part removed a purchase, and the through-hole package is much easier to hand-solder than the DRV8876's exposed-pad HTSSOP, which lowered the risk during PCB assembly.
+
+The lab part is labeled FAN8011N, and the datasheet provided for it is the Fairchild **FAN8100N** Low Voltage/Low Saturation 2-CH DC Motor Driver, whose 12-pin layout matches the KiCad footprint. Each channel is an H-bridge with forward, reverse, stop, and brake modes, built-in flyback diodes, thermal shutdown, and short-circuit protection. The PIC drives channel A with two digital outputs: RB0 high on FORWARD A runs the motor forward, RB3 high on REVERSE A runs it in reverse, and both low stops it. The code never sets both inputs high, which would brake the motor. The driver draws 30 mA typical and 40 mA maximum total supply current while driving one channel.
+
+| Rating (FAN8100N datasheet) | Value | This Design | Within Rating? |
+|:---|:---:|:---:|:---:|
+| Logic supply VCC (recommended) | 2.2–9.0 V | 5 V | Yes |
+| Motor supply PVCC (recommended) | 1.8–9.0 V | 12 V | **No** |
+| Motor supply PVCC (absolute maximum) | 10.5 V | 12 V | **No** |
+| Peak output current per channel | 1.5 A | 2.19 A motor stall | **No** |
+| Input voltage (absolute maximum) | 10.0 V | 5 V logic | Yes |
+
+**Limitation:** The driver is meant for low-voltage motors. Powering it from the 12 V rail exceeds its 10.5 V absolute maximum motor-supply rating, and the FIT0492-A's 2.19 A stall current exceeds its 1.5 A peak output rating. During testing, the motor was [describe how the driver behaved: worked normally / got hot / failed]. Replacing it with a driver rated for 12 V and at least 2.2 A, such as the DRV8876 originally selected, is the main recommendation on the Hardware V2.0 page.
 
 ---
 
