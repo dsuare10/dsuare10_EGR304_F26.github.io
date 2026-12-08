@@ -28,5 +28,5 @@ No 3D-printed parts were designed for my subsystem, so there are no CAD files fo
 
 * [KiCad project (ZIP)](../04-Schematic/Individual-Subsystem-Schematic-Design.zip)
 * [Schematic (PDF)](../04-Schematic/Final_IR_Sensor.pdf)
-* [Power budget (Excel)](../05-Power-Budget/PowerBudget.xlsx)
+* [Power budget (Excel)](../05-Power-Budget/PowerBudget%20%281%29.xlsx)
 * [Block diagram source (draw.io, ZIP)](../01-Block-Diagram/Individual_Block_Diagram.zip)
