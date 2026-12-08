@@ -1084,11 +1084,11 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Individual_Block_Diagram.png" data-desc-position="bottom"><img alt="Individual Block Diagram" src="../Individual_Block_Diagram.png"></a></p>
 <p><strong>Figure 1:</strong> Final block diagram of my subsystem for the Team 209 Automated Laundry Folding Device.</p>
 <h2 id="description">Description</h2>
-<p>My subsystem detects a garment on the folding platform and drives one of the device's motor-operated folding panels. It is built around a Microchip PIC18F57Q43 Curiosity Nano, which reads the sensor, takes the user's start and stop inputs, runs the motor, and exchanges messages with my teammates' boards.</p>
+<p>My subsystem detects a garment on the folding platform and drives one of the device's motor-operated folding panels. It is built around a Microchip PIC18F57Q43 Curiosity Nano, which reads the sensor, runs the motor, and exchanges messages with Zainan's photoresistor board over a two-way UART link.</p>
 <p><strong>Power.</strong> An external MEAN WELL GST60A12-P1J adapter supplies 12 V at up to 5 A through a barrel jack with a 1 A fuse. The 12 V rail powers the FAN8011N H-bridge and the DFRobot FIT0492-A gearmotor. An STMicroelectronics L7805CV linear regulator steps 12 V down to 5 V for the logic side: the PIC, the MCP6004 op-amp, and the OPB732 IR sensor.</p>
-<p><strong>Sensing.</strong> The OPB732 reflective IR sensor detects when a garment is on the platform. Its phototransistor output is a small analog signal, so it is amplified and buffered by the MCP6004 op-amp before reaching ADC input RA0. The PIC compares the reading to a threshold, which can be adjusted for different fabrics.</p>
-<p><strong>Motor control.</strong> When a garment is detected and the user presses the Start button (RC4), the PIC drives digital outputs RB0 and RB3 to the FAN8011N H-bridge. RB0 high runs the motor forward, RB3 high runs it in reverse, and both low stops it. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. The motor's 50 RPM gearbox keeps the panel's movement slow and controlled. The Stop button (RC5) stops the motor at any time.</p>
-<p><strong>Status and communication.</strong> A red LED on RF2 shows whether the system is folding or idle. RF0 (UART TX) and RF1 (UART RX) connect through Connector 1 and Connector 2 to the neighboring subsystems in the team's ring of boards. This lets the folding panels run one after another as a single sequence.</p>
+<p><strong>Sensing.</strong> The OPB732 reflective IR sensor detects when a garment is on the platform. Its phototransistor output is a small analog signal, so it is amplified and buffered by the MCP6004 op-amp before reaching ADC input RA0. The PIC averages 16 ADC samples and compares the result to two thresholds with hysteresis (on at about 3.33 V, off at about 3.15 V), so the output does not flicker near the threshold. The thresholds can be adjusted for different fabrics. When the IR state changes, the board sends <strong>'N'</strong> (near) or <strong>'F'</strong> (far) to Zainan's board, which turns its indicator LED on or off. The state is also shown on the Curiosity Nano's on-board LED0 (RF3).</p>
+<p><strong>Motor control.</strong> The motor is controlled by messages from Zainan's board. When his photoresistor detects a garment, his board sends <strong>'1'</strong>, and my PIC drives the FAN8011N H-bridge through digital outputs RB0 and RB3 to run the motor. When it sends <strong>'0'</strong>, the motor stops. RB0 high runs the motor forward, RB3 high runs it in reverse, and both low stops it. The code never sets both high. The H-bridge switches the 12 V supply to the motor, so the panel can fold in one direction and return to its starting position in the other. The motor's 50 RPM gearbox keeps the panel's movement slow and controlled. As a safety feature, if no valid message arrives for 0.5 s (for example, a loose wire or Zainan's board turned off), the motor stops automatically.</p>
+<p><strong>Status and communication.</strong> The red LED on RF2 is on while the motor is running. UART3 runs at 9600 baud, 8N1: RF0 (TX) and RF1 (RX) connect through the connectors to Zainan's board, with a 1 kΩ resistor in series with each data line and a shared ground. Each board repeats its current state about every 100 ms, so a missed character is corrected on the next repeat.</p>
 <h2 id="how-each-element-meets-product-requirements">How Each Element Meets Product Requirements</h2>
 <p>Requirement numbers refer to the team's <a href="https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/04-Product-Requirements/">Product Requirements</a> page.</p>
 <table>
@@ -1107,8 +1107,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>OPB732 IR Sensor</strong></td>
-<td style="text-align: left;">Detects that a garment is on the platform before the panel moves</td>
-<td style="text-align: left;"><strong>6.3</strong> prevents operation when no garment is present; <strong>2.1</strong> confirms the start condition for the sequence</td>
+<td style="text-align: left;">Detects a garment on the platform and reports it to Zainan's board ('N'/'F')</td>
+<td style="text-align: left;"><strong>6.3</strong> garment presence is checked before operation; <strong>2.1</strong> confirms the start condition for the sequence</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MCP6004 Op-Amp</strong></td>
@@ -1142,13 +1142,13 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Red LED (RF2)</strong></td>
-<td style="text-align: left;">Shows whether a cycle is running or finished</td>
+<td style="text-align: left;">On while the motor is running</td>
 <td style="text-align: left;"><strong>3.2</strong> shows when a cycle has started and completed</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>UART on RF0/RF1, Connectors 1 and 2</strong></td>
-<td style="text-align: left;">Pass messages between my board and my teammates' boards</td>
-<td style="text-align: left;"><strong>2.1</strong> coordinates the order of all panels in one sequence; <strong>5.2</strong> each subsystem can be disconnected and replaced on its own</td>
+<td style="text-align: left;">Two-way link with Zainan's board: sends IR state ('N'/'F'), receives motor commands ('1'/'0'), and stops the motor if the link is lost for 0.5 s</td>
+<td style="text-align: left;"><strong>2.1</strong> one board's sensor triggers another board's motor, the basis of a coordinated sequence; <strong>6.3</strong> link-loss timeout stops the motor; <strong>5.2</strong> each subsystem can be disconnected and replaced on its own</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>L7805CV 5 V Regulator</strong></td>
